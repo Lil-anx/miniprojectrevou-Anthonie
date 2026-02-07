@@ -1,0 +1,215 @@
+/* === SETTINGAN AWAL & VARIABEL WARNA === */
+:root {
+    --neon-blue: #00f3ff;
+    --neon-purple: #9d00ff;
+    --neon-pink: #ff0055;
+    --dark-bg: #05050a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --text-glow: 0 0 10px rgba(0, 243, 255, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    /* Membuat background grid ala Tron */
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: white;
+    font-family: 'Orbitron', sans-serif; /* Font futuristik */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container Utama dengan Efek Kaca (Glassmorphism) */
+.main-container.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px); /* Efek blur di belakang kaca */
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.1);
+    padding: 2rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: var(--text-glow); /* Teks bersinar */
+}
+
+header h1 i {
+    color: var(--neon-blue);
+}
+
+.hightlight {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* === BAGIAN FORM INPUT === */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group, .actions-group {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styling Input Field */
+input, select {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--neon-blue);
+    padding: 1rem;
+    color: var(--neon-blue);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.todo-input {
+    flex: 2;
+}
+.todo-date {
+    flex: 1;
+    color-scheme: dark; /* Agar kalender bawaan browser jadi gelap */
+}
+
+input:focus, select:focus {
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.5); /* Bersinar saat diklik */
+    border-color: white;
+}
+
+
+/* Styling Tombol Tambah */
+.todo-button {
+    padding: 1rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.todo-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+}
+
+.select {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+select {
+    width: 100%;
+    cursor: pointer;
+    color: var(--neon-pink);
+    border-color: var(--neon-pink);
+}
+
+/* === BAGIAN LIST TUGAS (The Data Blocks) === */
+.todo-container {
+    margin-top: 2rem;
+}
+
+.todo-list {
+    list-style: none;
+}
+
+.todo {
+    margin: 1rem 0;
+    background: rgba(0, 0, 0, 0.6);
+    border-left: 5px solid var(--neon-blue); /* Garis indikator di kiri */
+    border-right: 1px solid rgba(0, 243, 255, 0.2);
+    border-top: 1px solid rgba(0, 243, 255, 0.2);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+    clip-path: polygon(0 0, 95% 0, 100% 20%, 100% 100%, 5% 100%, 0 80%); /* Membuat sudut terpotong ala sci-fi */
+}
+
+.todo li {
+    flex: 1;
+    padding: 1rem;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Tombol di dalam list */
+.trash-btn, .complete-btn {
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.complete-btn {
+    color: var(--neon-blue);
+}
+.complete-btn:hover {
+    text-shadow: 0 0 15px var(--neon-blue);
+    transform: scale(1.2);
+}
+
+.trash-btn {
+    color: var(--neon-pink);
+}
+.trash-btn:hover {
+    text-shadow: 0 0 15px var(--neon-pink);
+    transform: scale(1.2);
+}
+
+
+/* EFEK SELESAI (COMPLETED) */
+.completed {
+    opacity: 0.6;
+    border-left-color: #555; /* Indikator jadi abu-abu */
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.completed li {
+    text-decoration: line-through;
+    color: #888;
+    text-shadow: none;
+}
+
+/* Animasi saat dihapus */
+.fall {
+    transform: translateY(8rem) rotateZ(20deg);
+    opacity: 0;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI TASK LIST BY MR.ANTH</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+
+    <div class="main-container glass-panel">
+        <header>
+            <h1><i class="fa-solid fa-robot"></i> TASK <span class="hightlight">HUB</span></h1>
+        </header>
+
+        <form>
+            <div class="input-group">
+                <input type="text" class="todo-input" placeholder="Enter new directive...">
+                <input type="date" class="todo-date">
+            </div>
+            
+            <div class="actions-group">
+                <button class="todo-button" type="submit">
+                    <i class="fa-solid fa-plus"></i> INITIALIZE
+                </button>
+    
+                <div class="select">
+                    <select name="todos" class="filter-todo">
+                        <option value="all">FILTER: ALL DATA</option>
+                        <option value="completed">STATUS: COMPLETE</option>
+                        <option value="uncompleted">STATUS: PENDING</option>
+                    </select>
+                    <span class="focus"></span>
+                </div>
+            </div>
+        </form>
+
+        <div class="todo-container">
+            <ul class="todo-list">
+                </ul>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
